@@ -1,555 +1,120 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EduSmart Academy</title>
 
     <style>
-
         * {
             box-sizing: border-box;
-            scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #172554;
+            background: linear-gradient(135deg, #071b35, #164e63);
+            color: white;
+            min-height: 100vh;
         }
 
-        /* HEADER */
-
         header {
-            background: #102c68;
-            color: white;
-            padding: 20px;
             text-align: center;
+            padding: 25px;
+            background: #061426;
         }
 
         header h1 {
-            margin: 5px;
-            font-size: 28px;
+            color: #38bdf8;
+            margin: 0;
         }
 
         header p {
-            margin: 5px;
+            color: #cbd5e1;
         }
-
-        /* NAVIGATION */
-
-        nav {
-            background: #1646a0;
-            padding: 15px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 8px;
-            font-weight: bold;
-            display: inline-block;
-        }
-
-        nav a:hover {
-            color: yellow;
-        }
-
-        /* HERO SECTION */
-
-        .hero {
-            background: linear-gradient(120deg, #1646a0, #38bdf8);
-            color: white;
-            padding: 65px 20px;
-            text-align: center;
-        }
-
-        .hero h2 {
-            font-size: 34px;
-        }
-
-        .hero p {
-            font-size: 18px;
-        }
-
-        .btn {
-            background: #facc15;
-            color: #172554;
-            border: none;
-            padding: 13px 22px;
-            border-radius: 7px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        /* GENERAL SECTIONS */
-
-        section {
-            padding: 35px 18px;
-            text-align: center;
-        }
-
-        section h2 {
-            color: #1646a0;
-            font-size: 27px;
-        }
-
-        /* SEARCH */
-
-        #search {
-            padding: 13px;
-            width: 90%;
-            max-width: 450px;
-            border: 2px solid #1646a0;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        /* COURSE CARDS */
 
         .container {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
-            max-width: 1000px;
-            margin: auto;
+            max-width: 420px;
+            margin: 35px auto;
+            padding: 20px;
         }
 
         .card {
             background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px #00000015;
+            color: #172033;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px #0005;
         }
 
-        .card h3 {
-            color: #1646a0;
+        h2 {
+            text-align: center;
+            color: #075985;
         }
 
-        .card button {
-            background: #1646a0;
-            color: white;
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        /* NOTES */
-
-        .notes {
-            background: #dbeafe;
-            padding: 20px;
-            margin: 12px auto;
-            max-width: 700px;
-            border-radius: 10px;
-            text-align: left;
-        }
-
-        /* QUIZ */
-
-        .quiz-box {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            max-width: 600px;
-            margin: auto;
-            box-shadow: 0 3px 12px #00000015;
-        }
-
-        .quiz-box button {
-            display: block;
+        input {
             width: 100%;
-            margin: 10px 0;
             padding: 13px;
-            background: #e0ecff;
-            border: 1px solid #1646a0;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .quiz-box button:hover {
-            background: #bfdbfe;
-        }
-
-        #result {
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        /* FORMS */
-
-        input, textarea {
-            width: 90%;
-            max-width: 450px;
-            padding: 13px;
-            margin: 8px;
-            border: 1px solid #94a3b8;
+            margin: 9px 0;
+            border: 1px solid #cbd5e1;
             border-radius: 7px;
             font-size: 16px;
         }
 
-        /* FOOTER */
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 7px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .google {
+            background: #dc2626;
+        }
+
+        .google:hover {
+            background: #b91c1c;
+        }
+
+        .message {
+            text-align: center;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
 
         footer {
-            background: #102c68;
-            color: white;
             text-align: center;
-            padding: 25px;
+            padding: 20px;
+            color: #cbd5e1;
         }
-
-        @media(max-width: 500px) {
-            nav a {
-                margin: 6px;
-                font-size: 14px;
-            }
-
-            .hero h2 {
-                font-size: 27px;
-            }
-        }
-
     </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<header>
+    <h1>EduSmart Academy</h1>
+    <p>Your Learning Journey Starts Here!</p>
+</header>
 
-    <header>
-        <h1>EduSmart Academy</h1>
-        <p>Learn Today, Lead Tomorrow!</p>
-    </header>
+<div class="container">
 
-    <!-- NAVIGATION -->
-
-    <nav>
-      <a href="#login">Login</a>
-<a href="#signup">Sign Up</a>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#courses">Courses</a>
-        <a href="#lessons">Lessons</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#contact">Contact</a>
-    </nav>
-
-    <!-- HOME -->
-
-    <div class="hero" id="home">
-        <h2>Welcome to EduSmart Academy</h2>
-
-        <p>
-            Your journey towards knowledge starts here.
-        </p>
-
-        <a href="#courses" class="btn">
-            Explore Courses
-        </a>
-    </div>
-
-    <!-- ABOUT -->
-
-    <section id="about">
-        <h2>About Our Academy</h2>
-
-        <p>
-            EduSmart Academy is an online learning platform
-            where students can learn different subjects,
-            read notes and test their knowledge.
-        </p>
-    </section>
-
-    <!-- COURSES -->
-
-    <section id="courses">
-
-        <h2>Our Courses</h2>
-
-        <input
-            type="text"
-            id="search"
-            placeholder="Search for a course..."
-            oninput="searchCourses()"
-        >
-
-        <br><br>
-
-        <div class="container" id="courseList">
-
-            <div class="card">
-                <h3>Biology</h3>
-                <p>Learn about living organisms and life.</p>
-                <button onclick="showCourse('Biology')">
-                    View Course
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Physics</h3>
-                <p>Explore energy, motion and matter.</p>
-                <button onclick="showCourse('Physics')">
-                    View Course
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Chemistry</h3>
-                <p>Discover elements and chemical reactions.</p>
-                <button onclick="showCourse('Chemistry')">
-                    View Course
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>English</h3>
-                <p>Improve grammar, reading and writing.</p>
-                <button onclick="showCourse('English')">
-                    View Course
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Mathematics</h3>
-                <p>Learn numbers, formulas and calculations.</p>
-                <button onclick="showCourse('Mathematics')">
-                    View Course
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Computer Science</h3>
-                <p>Learn computers and programming.</p>
-                <button onclick="showCourse('Computer Science')">
-                    View Course
-                </button>
-            </div>
-
-        </div>
-
-        <p id="courseMessage"></p>
-
-    </section>
-
-    <!-- LESSONS -->
-
-    <section id="lessons">
-
-        <h2>Free Lessons</h2>
-
-        <div class="container">
-
-            <div class="card">
-                <h3>Biology Lesson</h3>
-                <p>Introduction to Cells</p>
-                <button onclick="alert('Biology lesson selected!')">
-                    Start Lesson
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Physics Lesson</h3>
-                <p>Introduction to Motion</p>
-                <button onclick="alert('Physics lesson selected!')">
-                    Start Lesson
-                </button>
-            </div>
-
-            <div class="card">
-                <h3>Chemistry Lesson</h3>
-                <p>Introduction to Atoms</p>
-                <button onclick="alert('Chemistry lesson selected!')">
-                    Start Lesson
-                </button>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- STUDY NOTES -->
-
-    <section id="notes">
-
-        <h2>Study Notes</h2>
-
-        <div class="notes">
-            <h3>Biology: The Cell</h3>
-            <p>
-                The cell is the basic structural and
-                functional unit of life.
-            </p>
-        </div>
-
-        <div class="notes">
-            <h3>Physics: Force</h3>
-            <p>
-                Force is a push or pull that can change
-                an object's motion.
-            </p>
-        </div>
-
-        <div class="notes">
-            <h3>Chemistry: Atom</h3>
-            <p>
-                An atom is the basic unit of a chemical element.
-            </p>
-        </div>
-
-    </section>
-
-    <!-- VIDEO LESSON -->
-
-    <section id="videos">
-
-        <h2>Video Lessons</h2>
-
-        <div class="card">
-            <h3>Watch a Biology Lesson</h3>
-
-            <video width="100%" controls>
-                <source src="lesson.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-
-            <p>
-                Add your own lesson.mp4 file to this folder
-                to play your video.
-            </p>
-        </div>
-
-    </section>
-
-    <!-- QUIZ -->
-
-    <section id="quiz">
-
-        <h2>Test Your Knowledge</h2>
-
-        <div class="quiz-box">
-
-            <h3 id="question">
-                Which is the basic unit of life?
-            </h3>
-
-            <button onclick="checkAnswer('Cell')">
-                Cell
-            </button>
-
-            <button onclick="checkAnswer('Atom')">
-                Atom
-            </button>
-
-            <button onclick="checkAnswer('Organ')">
-                Organ
-            </button>
-
-            <p id="result"></p>
-
-            <button class="btn" onclick="nextQuestion()">
-                Next Question
-            </button>
-
-            <p id="score">Score: 0</p>
-
-        </div>
-
-    </section>
-
-    <!-- STUDENT REGISTRATION DEMO -->
-
-    <section id="register">
-
-        <h2>Student Registration</h2>
-
-        <form onsubmit="registerStudent(event)">
-
-            <input
-                type="text"
-                id="studentName"
-                placeholder="Your full name"
-                required
-            >
-
-            <input
-                type="email"
-                id="studentEmail"
-                placeholder="Your email"
-                required
-            >
-
-            <br>
-
-            <button class="btn" type="submit">
-                Register
-            </button>
-
-        </form>
-
-        <p id="registerMessage"></p>
-
-    </section>
-
-<!-- STUDENT LOGIN -->
-
-<section id="login">
-
-    <h2>Student Login</h2>
+    <!-- SIGN UP -->
 
     <div class="card">
-
-        <form onsubmit="studentLogin(event)">
-
-            <input
-                type="email"
-                id="loginEmail"
-                placeholder="Enter your email"
-                required
-            >
-
-            <br>
-
-            <input
-                type="password"
-                id="loginPassword"
-                placeholder="Enter your password"
-                required
-            >
-
-            <br>
-
-            <button class="btn" type="submit">
-                Login
-            </button>
-<button type="button" onclick="googleLogin()">
-    Continue with Google
-</button>
-        </form>
-
-        <p id="loginMessage"></p>
-
-    </div>
-
-</section>
-
-<!-- STUDENT SIGNUP -->
-
-<section id="signup">
-
-    <h2>Create Student Account</h2>
-
-    <div class="card">
+        <h2>Create Account</h2>
 
         <form onsubmit="studentSignup(event)">
 
@@ -560,8 +125,6 @@
                 required
             >
 
-            <br>
-
             <input
                 type="email"
                 id="signupEmail"
@@ -569,255 +132,86 @@
                 required
             >
 
-            <br>
-
             <input
                 type="password"
                 id="signupPassword"
                 placeholder="Create Password"
+                minlength="6"
                 required
             >
 
-            <br>
-
-            <button class="btn" type="submit">
+            <button type="submit">
                 Sign Up
             </button>
 
         </form>
 
-        <p id="signupMessage"></p>
-
+        <p id="signupMessage" class="message"></p>
     </div>
 
-</section>
+    <!-- LOGIN -->
 
-    <!-- CONTACT -->
+    <div class="card">
+        <h2>Student Login</h2>
 
-    <section id="contact">
-
-        <h2>Contact Us</h2>
-
-        <form onsubmit="sendMessage(event)">
-
-            <input
-                type="text"
-                placeholder="Your name"
-                required
-            >
-
-            <br>
+        <form onsubmit="studentLogin(event)">
 
             <input
                 type="email"
-                placeholder="Your email"
+                id="loginEmail"
+                placeholder="Email Address"
                 required
             >
 
-            <br>
-
-            <textarea
-                rows="4"
-                placeholder="Write your message"
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Password"
                 required
-            ></textarea>
+            >
 
-            <br>
-
-            <button class="btn" type="submit">
-                Send Message
+            <button type="submit">
+                Login
             </button>
 
         </form>
 
-        <p id="contactMessage"></p>
+        <button class="google"
+                type="button"
+                onclick="googleLogin()">
+            Continue with Google
+        </button>
 
-    </section>
+        <p id="loginMessage" class="message"></p>
+    </div>
 
-    <!-- FOOTER -->
+    <!-- STUDENT STATUS -->
 
-    <footer>
+    <div class="card">
+        <h2>Student Account</h2>
 
-        <h3>EduSmart Academy</h3>
+        <p id="studentStatus" class="message">
+            You are not logged in.
+        </p>
 
-        <p>Education is the key to success.</p>
+        <button type="button" onclick="studentLogout()">
+            Logout
+        </button>
+    </div>
 
-        <p>Copyright 2026 EduSmart Academy</p>
+</div>
 
-    </footer>
+<footer>
+    © 2026 EduSmart Academy
+</footer>
 
-    <!-- JAVASCRIPT -->
 
-    <script>
-
-        // COURSE SEARCH
-
-        function searchCourses() {
-
-            let search = document
-                .getElementById("search")
-                .value.toLowerCase();
-
-            let cards = document
-                .getElementById("courseList")
-                .children;
-
-            for (let card of cards) {
-
-                card.style.display =
-                    card.innerText.toLowerCase()
-                    .includes(search) ? "block" : "none";
-
-            }
-        }
-
-        // COURSE BUTTON
-
-        function showCourse(name) {
-
-            document.getElementById("courseMessage")
-                .innerText =
-                "You selected " + name +
-                ". Course content will be added soon.";
-
-        }
-
-        // QUIZ
-
-        let questions = [
-            {
-                question: "Which is the basic unit of life?",
-                answer: "Cell",
-                options: ["Cell", "Atom", "Organ"]
-            },
-            {
-                question: "Which planet do we live on?",
-                answer: "Earth",
-                options: ["Mars", "Earth", "Venus"]
-            },
-            {
-                question: "What is H2O commonly called?",
-                answer: "Water",
-                options: ["Oxygen", "Water", "Hydrogen"]
-            }
-        ];
-
-        let currentQuestion = 0;
-        let score = 0;
-        let answered = false;
-
-        function loadQuestion() {
-
-            let q = questions[currentQuestion];
-
-            document.getElementById("question")
-                .innerText = q.question;
-
-            let buttons = document.querySelectorAll(
-                ".quiz-box button:not(.btn)"
-            );
-
-            buttons.forEach(function(button, i) {
-                button.innerText = q.options[i];
-                button.disabled = false;
-            });
-
-            document.getElementById("result").innerText = "";
-            answered = false;
-
-        }
-
-        function checkAnswer(answer) {
-
-            if (answered) return;
-
-            answered = true;
-
-            if (answer === questions[currentQuestion].answer) {
-
-                score++;
-                document.getElementById("result")
-                    .innerText = "Correct answer! Well done.";
-
-            } else {
-
-                document.getElementById("result")
-                    .innerText =
-                    "Incorrect. Correct answer: " +
-                    questions[currentQuestion].answer;
-
-            }
-
-            document.getElementById("score")
-                .innerText = "Score: " + score;
-
-            document.querySelectorAll(
-                ".quiz-box button:not(.btn)"
-            ).forEach(button => button.disabled = true);
-
-        }
-
-        function nextQuestion() {
-
-            currentQuestion++;
-
-            if (currentQuestion >= questions.length) {
-
-                document.getElementById("question")
-                    .innerText = "Quiz completed!";
-
-                document.querySelectorAll(
-                    ".quiz-box button:not(.btn)"
-                ).forEach(button => button.style.display = "none");
-
-                document.getElementById("result")
-                    .innerText =
-                    "Your final score: " + score +
-                    " out of " + questions.length;
-
-                return;
-
-            }
-
-            loadQuestion();
-
-        }
-
-        // REGISTRATION DEMO
-
-        function registerStudent(event) {
-
-            event.preventDefault();
-
-            let name = document
-                .getElementById("studentName").value;
-
-            document.getElementById("registerMessage")
-                .innerText =
-                "Welcome, " + name +
-                "! This is a demonstration registration.";
-
-        }
-
-        // CONTACT DEMO
-
-        function sendMessage(event) {
-
-            event.preventDefault();
-
-            document.getElementById("contactMessage")
-                .innerText =
-                "Thank you! This demonstration form does not send messages yet.";
-
-            event.target.reset();
-
-        }
-
-    </script>
+<!-- FIREBASE AUTHENTICATION -->
 
 <script type="module">
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
     getAuth,
@@ -826,11 +220,13 @@ import {
     GoogleAuthProvider,
     signInWithRedirect,
     getRedirectResult,
+    onAuthStateChanged,
     signOut,
     updateProfile
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-// Firebase configuration
+
 const firebaseConfig = {
     apiKey: "AIzaSyAaeAiFeJvAsxXZT6SNEFVbPuRpXDhLf-U",
     authDomain: "edusmart-academy.firebaseapp.com",
@@ -840,109 +236,174 @@ const firebaseConfig = {
     appId: "1:784461858856:web:0910b97a3a44f7bf3c4d1d"
 };
 
-// Start Firebase
+
+// CONNECT FIREBASE
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-// STUDENT SIGNUP
+
+// SIGN UP
+
 window.studentSignup = async function(event) {
+
     event.preventDefault();
 
-    const name = document.getElementById("signupName").value;
-    const email = document.getElementById("signupEmail").value;
-    const password = document.getElementById("signupPassword").value;
+    const name =
+        document.getElementById("signupName").value;
+
+    const email =
+        document.getElementById("signupEmail").value;
+
+    const password =
+        document.getElementById("signupPassword").value;
+
+    const message =
+        document.getElementById("signupMessage");
 
     try {
-        const result = await createUserWithEmailAndPassword(
-            auth, email, password
-        );
+
+        const result =
+            await createUserWithEmailAndPassword(
+                auth, email, password
+            );
 
         await updateProfile(result.user, {
             displayName: name
         });
 
-        document.getElementById("signupMessage").textContent =
+        message.textContent =
             "Account created successfully!";
 
+        document.getElementById("signupName").value = "";
+        document.getElementById("signupEmail").value = "";
+        document.getElementById("signupPassword").value = "";
+
     } catch(error) {
-        document.getElementById("signupMessage").textContent =
-            error.message;
+
+        message.textContent = error.message;
+
     }
 };
 
-// STUDENT LOGIN
+
+// LOGIN
+
 window.studentLogin = async function(event) {
+
     event.preventDefault();
 
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
+    const email =
+        document.getElementById("loginEmail").value;
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    const message =
+        document.getElementById("loginMessage");
 
     try {
-        const result = await signInWithEmailAndPassword(
-            auth, email, password
-        );
 
-        document.getElementById("loginMessage").textContent =
-            "Welcome " + (result.user.displayName || "Student") + "!";
+        const result =
+            await signInWithEmailAndPassword(
+                auth, email, password
+            );
+
+        message.textContent =
+            "Welcome " +
+            (result.user.displayName || "Student") + "!";
 
     } catch(error) {
-        document.getElementById("loginMessage").textContent =
-            error.message;
+
+        message.textContent = error.message;
+
     }
 };
+
 
 // GOOGLE LOGIN
+
 window.googleLogin = async function() {
+
     const provider = new GoogleAuthProvider();
 
     try {
+
         await signInWithRedirect(auth, provider);
+
     } catch(error) {
-        alert(error.message);
+
+        document.getElementById("loginMessage").textContent =
+            error.message;
+
     }
+
 };
 
-// CHECK GOOGLE LOGIN RESULT
+
+// CHECK GOOGLE REDIRECT RESULT
+
 getRedirectResult(auth).then(result => {
+
     if(result && result.user) {
-        alert("Welcome to EduSmart Academy!");
+
+        document.getElementById("loginMessage").textContent =
+            "Welcome " + result.user.displayName + "!";
+
     }
+
 }).catch(error => {
-    alert(error.message);
+
+    document.getElementById("loginMessage").textContent =
+        error.message;
+
 });
 
-// STUDENT LOGOUT
-window.studentLogout = async function() {
-    try {
-        await signOut(auth);
-        alert("You have logged out.");
-    } catch(error) {
-        alert(error.message);
+
+// SHOW CURRENT STUDENT
+
+onAuthStateChanged(auth, user => {
+
+    const status =
+        document.getElementById("studentStatus");
+
+    if(user) {
+
+        status.textContent =
+            "Logged in as: " +
+            (user.displayName || user.email);
+
+    } else {
+
+        status.textContent =
+            "You are not logged in.";
+
     }
+
+});
+
+
+// LOGOUT
+
+window.studentLogout = async function() {
+
+    try {
+
+        await signOut(auth);
+
+        document.getElementById("loginMessage").textContent =
+            "You have logged out successfully.";
+
+    } catch(error) {
+
+        document.getElementById("loginMessage").textContent =
+            error.message;
+
+    }
+
 };
 
 </script>
-<script type="module">
-    import {
-        getAuth,
-        GoogleAuthProvider,
-        signInWithPopup
-    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-    const auth = getAuth();
-    const provider = new GoogleAuthProvider();
-
-    window.googleLogin = async function() {
-        try {
-            const result = await signInWithPopup(auth, provider);
-
-            alert("Welcome " + result.user.displayName);
-
-        } catch (error) {
-            alert(error.message);
-        }
-    };
-</script>
 </body>
 </html>
-
